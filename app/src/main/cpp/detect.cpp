@@ -223,7 +223,7 @@ std::string JavaStringToString(JNIEnv* env, jstring str)
 }
 
 JNIEXPORT jboolean JNICALL
-Java_com_example_nvbar_DetectNcnn_GanInit(JNIEnv *env, jobject thiz, jobject assetManager, jint model_id) {
+Java_com_example_nvbar_DetectNcnn_GanInit(JNIEnv *env, jobject thiz, jobject assetManager, jint model_id, jstring binPath) {
 //    ncnn::set_cpu_powersave(2);
     ncnn::set_omp_num_threads(ncnn::get_big_cpu_count());
     ncnn::Option opt;
@@ -247,10 +247,8 @@ Java_com_example_nvbar_DetectNcnn_GanInit(JNIEnv *env, jobject thiz, jobject ass
             };
 
     char parampath[256];
-    char modelpath[256];
     const char* modeltype = modeltypes[(int)model_id];
     sprintf(parampath, "%s.param", modeltype);
-    sprintf(modelpath, "%s.bin", modeltype);
 
     // init param
     {
@@ -262,9 +260,10 @@ Java_com_example_nvbar_DetectNcnn_GanInit(JNIEnv *env, jobject thiz, jobject ass
         }
     }
 
-    // init bin
+    // init bin：权重不打包进 APK，由 Java 侧下载后传入路径
     {
-        int ret = gan_model.load_model(mgr,modelpath);
+        std::string bin = JavaStringToString(env, binPath);
+        int ret = gan_model.load_model(bin.c_str());
         if (ret != 0)
         {
             __android_log_print(ANDROID_LOG_DEBUG, "Detect_Ncnn", "load_bin failed");
@@ -276,7 +275,7 @@ Java_com_example_nvbar_DetectNcnn_GanInit(JNIEnv *env, jobject thiz, jobject ass
 }
 
 JNIEXPORT jboolean JNICALL
-Java_com_example_nvbar_DetectNcnn_U2netInit(JNIEnv *env, jobject thiz, jobject assetManager, jint model_id) {
+Java_com_example_nvbar_DetectNcnn_U2netInit(JNIEnv *env, jobject thiz, jobject assetManager, jint model_id, jstring binPath) {
 //    ncnn::set_cpu_powersave(2);
     ncnn::set_omp_num_threads(ncnn::get_big_cpu_count());
     ncnn::Option opt;
@@ -298,10 +297,8 @@ Java_com_example_nvbar_DetectNcnn_U2netInit(JNIEnv *env, jobject thiz, jobject a
             };
 
     char parampath[256];
-    char modelpath[256];
     const char* modeltype = modeltypes[(int)model_id];
     sprintf(parampath, "%s.param", modeltype);
-    sprintf(modelpath, "%s.bin", modeltype);
 
     // init param
     {
@@ -313,9 +310,10 @@ Java_com_example_nvbar_DetectNcnn_U2netInit(JNIEnv *env, jobject thiz, jobject a
         }
     }
 
-    // init bin
+    // init bin：权重不打包进 APK，由 Java 侧下载后传入路径
     {
-        int ret = u2net_model.load_model(mgr,modelpath);
+        std::string bin = JavaStringToString(env, binPath);
+        int ret = u2net_model.load_model(bin.c_str());
         if (ret != 0)
         {
             __android_log_print(ANDROID_LOG_DEBUG, "Detect_Ncnn", "load_bin failed");
@@ -388,13 +386,6 @@ Java_com_example_nvbar_DetectNcnn_U2netInfer(JNIEnv *env, jobject thiz, jobject 
     // ncnn from bitmap
     ncnn::Mat in = ncnn::Mat::from_android_bitmap_resize(env, bitmap, ncnn::Mat::PIXEL_RGB,width,height);
 
-    ncnn::Mat in_origin = ncnn::Mat::from_android_bitmap(env, bitmap, ncnn::Mat::PIXEL_RGBA);
-
-    cv::Mat mat_origin(height, width, CV_8UC4);
-    BitmapToMatrix(env, bitmap, mat_origin);
-    //nativeBitmapToMat(env, bitmap, mat_origin);
-    int c = mat_origin.channels();
-
     // pad to target_size rectangle
     int wpad = target_size - width;
     int hpad = target_size - height;
@@ -433,7 +424,6 @@ Java_com_example_nvbar_DetectNcnn_U2netInfer(JNIEnv *env, jobject thiz, jobject 
 
     cv::Mat cv_mat(in_pad.h, in_pad.w, CV_8UC1);
     out.to_pixels(cv_mat.data, ncnn::Mat::PIXEL_GRAY);
-    c = cv_mat.channels();
 
     cv::Mat kernel = cv::getStructuringElement(cv::MORPH_ELLIPSE, cv::Size(3, 3));
     cv::morphologyEx(cv_mat, cv_mat, cv::MORPH_OPEN, kernel);
@@ -441,27 +431,14 @@ Java_com_example_nvbar_DetectNcnn_U2netInfer(JNIEnv *env, jobject thiz, jobject 
     cv::GaussianBlur(cv_mat, cv_mat, cv::Size(5, 5),
                      2, 2, cv::BORDER_DEFAULT);
 
-    cv::Mat mask;
-//    cv_mat.copyTo(mask);
-    mask = cv_mat(cv::Rect(wpad / 2, hpad / 2, width, height));
+    cv::Mat mask = cv_mat(cv::Rect(wpad / 2, hpad / 2, width, height)).clone();
+    cv::resize(mask, mask, cv::Size(info.width, info.height), 0, 0, cv::INTER_LINEAR);
 
-    cv::resize(mask, mask, cv::Size(info.width, info.height), 0, 0,
-               cv::INTER_LANCZOS4);
-//    std::vector<cv::Mat> mv = {mask, mask, mask, mask};
-//    cv::merge(mv, mask);
-
-//    // 传统二值化，手动指定阈值
-////    float thresholdValue = 127.f;
-////    cv::threshold(scale_mask, binaryImage, thresholdValue, 255, cv::THRESH_BINARY);
-//    int channels = mat_origin.channels();  // 4
-    cv::Mat result = cv::Mat::zeros(cv::Size(info.width, info.height), CV_8UC4);
-    mat_origin.copyTo(result, mask > 127.f);
-    // cv::bitwise_and(mat_origin, scale_mask, result);
-
+    // 输出软边遮罩（RGBA 四通道同值，属于合法的预乘像素），由 Java 侧用 DST_IN 合成，避免硬阈值锯齿
+    cv::Mat result;
+    std::vector<cv::Mat> mv = {mask, mask, mask, mask};
+    cv::merge(mv, result);
     MatrixToBitmap(env, result, bitmapOut);
-
-    //printf("text");
-    AndroidBitmap_unlockPixels(env, bitmap);
 
     return JNI_TRUE;
 }

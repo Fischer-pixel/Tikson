@@ -1,0 +1,321 @@
+7767517
+319 385
+Input                    images                   0 1 images
+Convolution              /stage1/rebnconvin/conv_s1/Conv 1 1 images /stage1/rebnconvin/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=1728 9=1
+Split                    splitncnn_0              1 2 /stage1/rebnconvin/relu_s1/Relu_output_0 /stage1/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage1/rebnconvin/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage1/rebnconv1/conv_s1/Conv 1 1 /stage1/rebnconvin/relu_s1/Relu_output_0_splitncnn_1 /stage1/rebnconv1/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=9216 9=1
+Split                    splitncnn_1              1 2 /stage1/rebnconv1/relu_s1/Relu_output_0 /stage1/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage1/rebnconv1/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage1/pool1/MaxPool    1 1 /stage1/rebnconv1/relu_s1/Relu_output_0_splitncnn_1 /stage1/pool1/MaxPool_output_0 1=2 2=2
+Convolution              /stage1/rebnconv2/conv_s1/Conv 1 1 /stage1/pool1/MaxPool_output_0 /stage1/rebnconv2/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_2              1 2 /stage1/rebnconv2/relu_s1/Relu_output_0 /stage1/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage1/rebnconv2/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage1/pool2/MaxPool    1 1 /stage1/rebnconv2/relu_s1/Relu_output_0_splitncnn_1 /stage1/pool2/MaxPool_output_0 1=2 2=2
+Convolution              /stage1/rebnconv3/conv_s1/Conv 1 1 /stage1/pool2/MaxPool_output_0 /stage1/rebnconv3/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_3              1 2 /stage1/rebnconv3/relu_s1/Relu_output_0 /stage1/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage1/rebnconv3/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage1/pool3/MaxPool    1 1 /stage1/rebnconv3/relu_s1/Relu_output_0_splitncnn_1 /stage1/pool3/MaxPool_output_0 1=2 2=2
+Convolution              /stage1/rebnconv4/conv_s1/Conv 1 1 /stage1/pool3/MaxPool_output_0 /stage1/rebnconv4/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_4              1 2 /stage1/rebnconv4/relu_s1/Relu_output_0 /stage1/rebnconv4/relu_s1/Relu_output_0_splitncnn_0 /stage1/rebnconv4/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage1/pool4/MaxPool    1 1 /stage1/rebnconv4/relu_s1/Relu_output_0_splitncnn_1 /stage1/pool4/MaxPool_output_0 1=2 2=2
+Convolution              /stage1/rebnconv5/conv_s1/Conv 1 1 /stage1/pool4/MaxPool_output_0 /stage1/rebnconv5/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_5              1 2 /stage1/rebnconv5/relu_s1/Relu_output_0 /stage1/rebnconv5/relu_s1/Relu_output_0_splitncnn_0 /stage1/rebnconv5/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage1/pool5/MaxPool    1 1 /stage1/rebnconv5/relu_s1/Relu_output_0_splitncnn_1 /stage1/pool5/MaxPool_output_0 1=2 2=2
+Convolution              /stage1/rebnconv6/conv_s1/Conv 1 1 /stage1/pool5/MaxPool_output_0 /stage1/rebnconv6/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_6              1 2 /stage1/rebnconv6/relu_s1/Relu_output_0 /stage1/rebnconv6/relu_s1/Relu_output_0_splitncnn_0 /stage1/rebnconv6/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage1/rebnconv7/conv_s1/Conv 1 1 /stage1/rebnconv6/relu_s1/Relu_output_0_splitncnn_1 /stage1/rebnconv7/relu_s1/Relu_output_0 0=16 1=3 2=2 4=2 5=1 6=2304 9=1
+Concat                   /stage1/Concat           2 1 /stage1/rebnconv7/relu_s1/Relu_output_0 /stage1/rebnconv6/relu_s1/Relu_output_0_splitncnn_0 /stage1/Concat_output_0
+Convolution              /stage1/rebnconv6d/conv_s1/Conv 1 1 /stage1/Concat_output_0 /stage1/rebnconv6d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage1/Resize           1 1 /stage1/rebnconv6d/relu_s1/Relu_output_0 /stage1/Resize_output_0 0=2 3=20 4=20
+Concat                   /stage1/Concat_2         2 1 /stage1/Resize_output_0 /stage1/rebnconv5/relu_s1/Relu_output_0_splitncnn_0 /stage1/Concat_2_output_0
+Convolution              /stage1/rebnconv5d/conv_s1/Conv 1 1 /stage1/Concat_2_output_0 /stage1/rebnconv5d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage1/Resize_1         1 1 /stage1/rebnconv5d/relu_s1/Relu_output_0 /stage1/Resize_1_output_0 0=2 3=40 4=40
+Concat                   /stage1/Concat_4         2 1 /stage1/Resize_1_output_0 /stage1/rebnconv4/relu_s1/Relu_output_0_splitncnn_0 /stage1/Concat_4_output_0
+Convolution              /stage1/rebnconv4d/conv_s1/Conv 1 1 /stage1/Concat_4_output_0 /stage1/rebnconv4d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage1/Resize_2         1 1 /stage1/rebnconv4d/relu_s1/Relu_output_0 /stage1/Resize_2_output_0 0=2 3=80 4=80
+Concat                   /stage1/Concat_6         2 1 /stage1/Resize_2_output_0 /stage1/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage1/Concat_6_output_0
+Convolution              /stage1/rebnconv3d/conv_s1/Conv 1 1 /stage1/Concat_6_output_0 /stage1/rebnconv3d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage1/Resize_3         1 1 /stage1/rebnconv3d/relu_s1/Relu_output_0 /stage1/Resize_3_output_0 0=2 3=160 4=160
+Concat                   /stage1/Concat_8         2 1 /stage1/Resize_3_output_0 /stage1/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage1/Concat_8_output_0
+Convolution              /stage1/rebnconv2d/conv_s1/Conv 1 1 /stage1/Concat_8_output_0 /stage1/rebnconv2d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage1/Resize_4         1 1 /stage1/rebnconv2d/relu_s1/Relu_output_0 /stage1/Resize_4_output_0 0=2 3=320 4=320
+Concat                   /stage1/Concat_10        2 1 /stage1/Resize_4_output_0 /stage1/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage1/Concat_10_output_0
+Convolution              /stage1/rebnconv1d/conv_s1/Conv 1 1 /stage1/Concat_10_output_0 /stage1/rebnconv1d/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=18432 9=1
+BinaryOp                 /stage1/Add              2 1 /stage1/rebnconv1d/relu_s1/Relu_output_0 /stage1/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage1/Add_output_0
+Split                    splitncnn_7              1 2 /stage1/Add_output_0 /stage1/Add_output_0_splitncnn_0 /stage1/Add_output_0_splitncnn_1
+Pooling                  /pool12/MaxPool          1 1 /stage1/Add_output_0_splitncnn_1 /pool12/MaxPool_output_0 1=2 2=2
+Convolution              /stage2/rebnconvin/conv_s1/Conv 1 1 /pool12/MaxPool_output_0 /stage2/rebnconvin/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=36864 9=1
+Split                    splitncnn_8              1 2 /stage2/rebnconvin/relu_s1/Relu_output_0 /stage2/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage2/rebnconvin/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage2/rebnconv1/conv_s1/Conv 1 1 /stage2/rebnconvin/relu_s1/Relu_output_0_splitncnn_1 /stage2/rebnconv1/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=9216 9=1
+Split                    splitncnn_9              1 2 /stage2/rebnconv1/relu_s1/Relu_output_0 /stage2/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage2/rebnconv1/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage2/pool1/MaxPool    1 1 /stage2/rebnconv1/relu_s1/Relu_output_0_splitncnn_1 /stage2/pool1/MaxPool_output_0 1=2 2=2
+Convolution              /stage2/rebnconv2/conv_s1/Conv 1 1 /stage2/pool1/MaxPool_output_0 /stage2/rebnconv2/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_10             1 2 /stage2/rebnconv2/relu_s1/Relu_output_0 /stage2/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage2/rebnconv2/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage2/pool2/MaxPool    1 1 /stage2/rebnconv2/relu_s1/Relu_output_0_splitncnn_1 /stage2/pool2/MaxPool_output_0 1=2 2=2
+Convolution              /stage2/rebnconv3/conv_s1/Conv 1 1 /stage2/pool2/MaxPool_output_0 /stage2/rebnconv3/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_11             1 2 /stage2/rebnconv3/relu_s1/Relu_output_0 /stage2/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage2/rebnconv3/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage2/pool3/MaxPool    1 1 /stage2/rebnconv3/relu_s1/Relu_output_0_splitncnn_1 /stage2/pool3/MaxPool_output_0 1=2 2=2
+Convolution              /stage2/rebnconv4/conv_s1/Conv 1 1 /stage2/pool3/MaxPool_output_0 /stage2/rebnconv4/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_12             1 2 /stage2/rebnconv4/relu_s1/Relu_output_0 /stage2/rebnconv4/relu_s1/Relu_output_0_splitncnn_0 /stage2/rebnconv4/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage2/pool4/MaxPool    1 1 /stage2/rebnconv4/relu_s1/Relu_output_0_splitncnn_1 /stage2/pool4/MaxPool_output_0 1=2 2=2
+Convolution              /stage2/rebnconv5/conv_s1/Conv 1 1 /stage2/pool4/MaxPool_output_0 /stage2/rebnconv5/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_13             1 2 /stage2/rebnconv5/relu_s1/Relu_output_0 /stage2/rebnconv5/relu_s1/Relu_output_0_splitncnn_0 /stage2/rebnconv5/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage2/rebnconv6/conv_s1/Conv 1 1 /stage2/rebnconv5/relu_s1/Relu_output_0_splitncnn_1 /stage2/rebnconv6/relu_s1/Relu_output_0 0=16 1=3 2=2 4=2 5=1 6=2304 9=1
+Concat                   /stage2/Concat           2 1 /stage2/rebnconv6/relu_s1/Relu_output_0 /stage2/rebnconv5/relu_s1/Relu_output_0_splitncnn_0 /stage2/Concat_output_0
+Convolution              /stage2/rebnconv5d/conv_s1/Conv 1 1 /stage2/Concat_output_0 /stage2/rebnconv5d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage2/Resize           1 1 /stage2/rebnconv5d/relu_s1/Relu_output_0 /stage2/Resize_output_0 0=2 3=20 4=20
+Concat                   /stage2/Concat_2         2 1 /stage2/Resize_output_0 /stage2/rebnconv4/relu_s1/Relu_output_0_splitncnn_0 /stage2/Concat_2_output_0
+Convolution              /stage2/rebnconv4d/conv_s1/Conv 1 1 /stage2/Concat_2_output_0 /stage2/rebnconv4d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage2/Resize_1         1 1 /stage2/rebnconv4d/relu_s1/Relu_output_0 /stage2/Resize_1_output_0 0=2 3=40 4=40
+Concat                   /stage2/Concat_4         2 1 /stage2/Resize_1_output_0 /stage2/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage2/Concat_4_output_0
+Convolution              /stage2/rebnconv3d/conv_s1/Conv 1 1 /stage2/Concat_4_output_0 /stage2/rebnconv3d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage2/Resize_2         1 1 /stage2/rebnconv3d/relu_s1/Relu_output_0 /stage2/Resize_2_output_0 0=2 3=80 4=80
+Concat                   /stage2/Concat_6         2 1 /stage2/Resize_2_output_0 /stage2/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage2/Concat_6_output_0
+Convolution              /stage2/rebnconv2d/conv_s1/Conv 1 1 /stage2/Concat_6_output_0 /stage2/rebnconv2d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage2/Resize_3         1 1 /stage2/rebnconv2d/relu_s1/Relu_output_0 /stage2/Resize_3_output_0 0=2 3=160 4=160
+Concat                   /stage2/Concat_8         2 1 /stage2/Resize_3_output_0 /stage2/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage2/Concat_8_output_0
+Convolution              /stage2/rebnconv1d/conv_s1/Conv 1 1 /stage2/Concat_8_output_0 /stage2/rebnconv1d/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=18432 9=1
+BinaryOp                 /stage2/Add              2 1 /stage2/rebnconv1d/relu_s1/Relu_output_0 /stage2/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage2/Add_output_0
+Split                    splitncnn_14             1 2 /stage2/Add_output_0 /stage2/Add_output_0_splitncnn_0 /stage2/Add_output_0_splitncnn_1
+Pooling                  /pool23/MaxPool          1 1 /stage2/Add_output_0_splitncnn_1 /pool23/MaxPool_output_0 1=2 2=2
+Convolution              /stage3/rebnconvin/conv_s1/Conv 1 1 /pool23/MaxPool_output_0 /stage3/rebnconvin/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=36864 9=1
+Split                    splitncnn_15             1 2 /stage3/rebnconvin/relu_s1/Relu_output_0 /stage3/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage3/rebnconvin/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage3/rebnconv1/conv_s1/Conv 1 1 /stage3/rebnconvin/relu_s1/Relu_output_0_splitncnn_1 /stage3/rebnconv1/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=9216 9=1
+Split                    splitncnn_16             1 2 /stage3/rebnconv1/relu_s1/Relu_output_0 /stage3/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage3/rebnconv1/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage3/pool1/MaxPool    1 1 /stage3/rebnconv1/relu_s1/Relu_output_0_splitncnn_1 /stage3/pool1/MaxPool_output_0 1=2 2=2
+Convolution              /stage3/rebnconv2/conv_s1/Conv 1 1 /stage3/pool1/MaxPool_output_0 /stage3/rebnconv2/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_17             1 2 /stage3/rebnconv2/relu_s1/Relu_output_0 /stage3/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage3/rebnconv2/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage3/pool2/MaxPool    1 1 /stage3/rebnconv2/relu_s1/Relu_output_0_splitncnn_1 /stage3/pool2/MaxPool_output_0 1=2 2=2
+Convolution              /stage3/rebnconv3/conv_s1/Conv 1 1 /stage3/pool2/MaxPool_output_0 /stage3/rebnconv3/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_18             1 2 /stage3/rebnconv3/relu_s1/Relu_output_0 /stage3/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage3/rebnconv3/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage3/pool3/MaxPool    1 1 /stage3/rebnconv3/relu_s1/Relu_output_0_splitncnn_1 /stage3/pool3/MaxPool_output_0 1=2 2=2
+Convolution              /stage3/rebnconv4/conv_s1/Conv 1 1 /stage3/pool3/MaxPool_output_0 /stage3/rebnconv4/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_19             1 2 /stage3/rebnconv4/relu_s1/Relu_output_0 /stage3/rebnconv4/relu_s1/Relu_output_0_splitncnn_0 /stage3/rebnconv4/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage3/rebnconv5/conv_s1/Conv 1 1 /stage3/rebnconv4/relu_s1/Relu_output_0_splitncnn_1 /stage3/rebnconv5/relu_s1/Relu_output_0 0=16 1=3 2=2 4=2 5=1 6=2304 9=1
+Concat                   /stage3/Concat           2 1 /stage3/rebnconv5/relu_s1/Relu_output_0 /stage3/rebnconv4/relu_s1/Relu_output_0_splitncnn_0 /stage3/Concat_output_0
+Convolution              /stage3/rebnconv4d/conv_s1/Conv 1 1 /stage3/Concat_output_0 /stage3/rebnconv4d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage3/Resize           1 1 /stage3/rebnconv4d/relu_s1/Relu_output_0 /stage3/Resize_output_0 0=2 3=20 4=20
+Concat                   /stage3/Concat_2         2 1 /stage3/Resize_output_0 /stage3/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage3/Concat_2_output_0
+Convolution              /stage3/rebnconv3d/conv_s1/Conv 1 1 /stage3/Concat_2_output_0 /stage3/rebnconv3d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage3/Resize_1         1 1 /stage3/rebnconv3d/relu_s1/Relu_output_0 /stage3/Resize_1_output_0 0=2 3=40 4=40
+Concat                   /stage3/Concat_4         2 1 /stage3/Resize_1_output_0 /stage3/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage3/Concat_4_output_0
+Convolution              /stage3/rebnconv2d/conv_s1/Conv 1 1 /stage3/Concat_4_output_0 /stage3/rebnconv2d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage3/Resize_2         1 1 /stage3/rebnconv2d/relu_s1/Relu_output_0 /stage3/Resize_2_output_0 0=2 3=80 4=80
+Concat                   /stage3/Concat_6         2 1 /stage3/Resize_2_output_0 /stage3/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage3/Concat_6_output_0
+Convolution              /stage3/rebnconv1d/conv_s1/Conv 1 1 /stage3/Concat_6_output_0 /stage3/rebnconv1d/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=18432 9=1
+BinaryOp                 /stage3/Add              2 1 /stage3/rebnconv1d/relu_s1/Relu_output_0 /stage3/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage3/Add_output_0
+Split                    splitncnn_20             1 2 /stage3/Add_output_0 /stage3/Add_output_0_splitncnn_0 /stage3/Add_output_0_splitncnn_1
+Pooling                  /pool34/MaxPool          1 1 /stage3/Add_output_0_splitncnn_1 /pool34/MaxPool_output_0 1=2 2=2
+Convolution              /stage4/rebnconvin/conv_s1/Conv 1 1 /pool34/MaxPool_output_0 /stage4/rebnconvin/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=36864 9=1
+Split                    splitncnn_21             1 2 /stage4/rebnconvin/relu_s1/Relu_output_0 /stage4/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage4/rebnconvin/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage4/rebnconv1/conv_s1/Conv 1 1 /stage4/rebnconvin/relu_s1/Relu_output_0_splitncnn_1 /stage4/rebnconv1/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=9216 9=1
+Split                    splitncnn_22             1 2 /stage4/rebnconv1/relu_s1/Relu_output_0 /stage4/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage4/rebnconv1/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage4/pool1/MaxPool    1 1 /stage4/rebnconv1/relu_s1/Relu_output_0_splitncnn_1 /stage4/pool1/MaxPool_output_0 1=2 2=2
+Convolution              /stage4/rebnconv2/conv_s1/Conv 1 1 /stage4/pool1/MaxPool_output_0 /stage4/rebnconv2/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_23             1 2 /stage4/rebnconv2/relu_s1/Relu_output_0 /stage4/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage4/rebnconv2/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage4/pool2/MaxPool    1 1 /stage4/rebnconv2/relu_s1/Relu_output_0_splitncnn_1 /stage4/pool2/MaxPool_output_0 1=2 2=2
+Convolution              /stage4/rebnconv3/conv_s1/Conv 1 1 /stage4/pool2/MaxPool_output_0 /stage4/rebnconv3/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_24             1 2 /stage4/rebnconv3/relu_s1/Relu_output_0 /stage4/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage4/rebnconv3/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage4/rebnconv4/conv_s1/Conv 1 1 /stage4/rebnconv3/relu_s1/Relu_output_0_splitncnn_1 /stage4/rebnconv4/relu_s1/Relu_output_0 0=16 1=3 2=2 4=2 5=1 6=2304 9=1
+Concat                   /stage4/Concat           2 1 /stage4/rebnconv4/relu_s1/Relu_output_0 /stage4/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage4/Concat_output_0
+Convolution              /stage4/rebnconv3d/conv_s1/Conv 1 1 /stage4/Concat_output_0 /stage4/rebnconv3d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage4/Resize           1 1 /stage4/rebnconv3d/relu_s1/Relu_output_0 /stage4/Resize_output_0 0=2 3=20 4=20
+Concat                   /stage4/Concat_2         2 1 /stage4/Resize_output_0 /stage4/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage4/Concat_2_output_0
+Convolution              /stage4/rebnconv2d/conv_s1/Conv 1 1 /stage4/Concat_2_output_0 /stage4/rebnconv2d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage4/Resize_1         1 1 /stage4/rebnconv2d/relu_s1/Relu_output_0 /stage4/Resize_1_output_0 0=2 3=40 4=40
+Concat                   /stage4/Concat_4         2 1 /stage4/Resize_1_output_0 /stage4/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage4/Concat_4_output_0
+Convolution              /stage4/rebnconv1d/conv_s1/Conv 1 1 /stage4/Concat_4_output_0 /stage4/rebnconv1d/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=18432 9=1
+BinaryOp                 /stage4/Add              2 1 /stage4/rebnconv1d/relu_s1/Relu_output_0 /stage4/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage4/Add_output_0
+Split                    splitncnn_25             1 2 /stage4/Add_output_0 /stage4/Add_output_0_splitncnn_0 /stage4/Add_output_0_splitncnn_1
+Pooling                  /pool45/MaxPool          1 1 /stage4/Add_output_0_splitncnn_1 /pool45/MaxPool_output_0 1=2 2=2
+Convolution              /stage5/rebnconvin/conv_s1/Conv 1 1 /pool45/MaxPool_output_0 /stage5/rebnconvin/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=36864 9=1
+Split                    splitncnn_26             1 2 /stage5/rebnconvin/relu_s1/Relu_output_0 /stage5/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage5/rebnconvin/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage5/rebnconv1/conv_s1/Conv 1 1 /stage5/rebnconvin/relu_s1/Relu_output_0_splitncnn_1 /stage5/rebnconv1/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=9216 9=1
+Split                    splitncnn_27             1 2 /stage5/rebnconv1/relu_s1/Relu_output_0 /stage5/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage5/rebnconv1/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage5/rebnconv2/conv_s1/Conv 1 1 /stage5/rebnconv1/relu_s1/Relu_output_0_splitncnn_1 /stage5/rebnconv2/relu_s1/Relu_output_0 0=16 1=3 2=2 4=2 5=1 6=2304 9=1
+Split                    splitncnn_28             1 2 /stage5/rebnconv2/relu_s1/Relu_output_0 /stage5/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage5/rebnconv2/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage5/rebnconv3/conv_s1/Conv 1 1 /stage5/rebnconv2/relu_s1/Relu_output_0_splitncnn_1 /stage5/rebnconv3/relu_s1/Relu_output_0 0=16 1=3 2=4 4=4 5=1 6=2304 9=1
+Split                    splitncnn_29             1 2 /stage5/rebnconv3/relu_s1/Relu_output_0 /stage5/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage5/rebnconv3/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage5/rebnconv4/conv_s1/Conv 1 1 /stage5/rebnconv3/relu_s1/Relu_output_0_splitncnn_1 /stage5/rebnconv4/relu_s1/Relu_output_0 0=16 1=3 2=8 4=8 5=1 6=2304 9=1
+Concat                   /stage5/Concat           2 1 /stage5/rebnconv4/relu_s1/Relu_output_0 /stage5/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage5/Concat_output_0
+Convolution              /stage5/rebnconv3d/conv_s1/Conv 1 1 /stage5/Concat_output_0 /stage5/rebnconv3d/relu_s1/Relu_output_0 0=16 1=3 2=4 4=4 5=1 6=4608 9=1
+Concat                   /stage5/Concat_1         2 1 /stage5/rebnconv3d/relu_s1/Relu_output_0 /stage5/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage5/Concat_1_output_0
+Convolution              /stage5/rebnconv2d/conv_s1/Conv 1 1 /stage5/Concat_1_output_0 /stage5/rebnconv2d/relu_s1/Relu_output_0 0=16 1=3 2=2 4=2 5=1 6=4608 9=1
+Concat                   /stage5/Concat_2         2 1 /stage5/rebnconv2d/relu_s1/Relu_output_0 /stage5/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage5/Concat_2_output_0
+Convolution              /stage5/rebnconv1d/conv_s1/Conv 1 1 /stage5/Concat_2_output_0 /stage5/rebnconv1d/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=18432 9=1
+BinaryOp                 /stage5/Add              2 1 /stage5/rebnconv1d/relu_s1/Relu_output_0 /stage5/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage5/Add_output_0
+Split                    splitncnn_30             1 2 /stage5/Add_output_0 /stage5/Add_output_0_splitncnn_0 /stage5/Add_output_0_splitncnn_1
+Pooling                  /pool56/MaxPool          1 1 /stage5/Add_output_0_splitncnn_1 /pool56/MaxPool_output_0 1=2 2=2
+Convolution              /stage6/rebnconvin/conv_s1/Conv 1 1 /pool56/MaxPool_output_0 /stage6/rebnconvin/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=36864 9=1
+Split                    splitncnn_31             1 2 /stage6/rebnconvin/relu_s1/Relu_output_0 /stage6/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage6/rebnconvin/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage6/rebnconv1/conv_s1/Conv 1 1 /stage6/rebnconvin/relu_s1/Relu_output_0_splitncnn_1 /stage6/rebnconv1/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=9216 9=1
+Split                    splitncnn_32             1 2 /stage6/rebnconv1/relu_s1/Relu_output_0 /stage6/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage6/rebnconv1/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage6/rebnconv2/conv_s1/Conv 1 1 /stage6/rebnconv1/relu_s1/Relu_output_0_splitncnn_1 /stage6/rebnconv2/relu_s1/Relu_output_0 0=16 1=3 2=2 4=2 5=1 6=2304 9=1
+Split                    splitncnn_33             1 2 /stage6/rebnconv2/relu_s1/Relu_output_0 /stage6/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage6/rebnconv2/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage6/rebnconv3/conv_s1/Conv 1 1 /stage6/rebnconv2/relu_s1/Relu_output_0_splitncnn_1 /stage6/rebnconv3/relu_s1/Relu_output_0 0=16 1=3 2=4 4=4 5=1 6=2304 9=1
+Split                    splitncnn_34             1 2 /stage6/rebnconv3/relu_s1/Relu_output_0 /stage6/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage6/rebnconv3/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage6/rebnconv4/conv_s1/Conv 1 1 /stage6/rebnconv3/relu_s1/Relu_output_0_splitncnn_1 /stage6/rebnconv4/relu_s1/Relu_output_0 0=16 1=3 2=8 4=8 5=1 6=2304 9=1
+Concat                   /stage6/Concat           2 1 /stage6/rebnconv4/relu_s1/Relu_output_0 /stage6/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage6/Concat_output_0
+Convolution              /stage6/rebnconv3d/conv_s1/Conv 1 1 /stage6/Concat_output_0 /stage6/rebnconv3d/relu_s1/Relu_output_0 0=16 1=3 2=4 4=4 5=1 6=4608 9=1
+Concat                   /stage6/Concat_1         2 1 /stage6/rebnconv3d/relu_s1/Relu_output_0 /stage6/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage6/Concat_1_output_0
+Convolution              /stage6/rebnconv2d/conv_s1/Conv 1 1 /stage6/Concat_1_output_0 /stage6/rebnconv2d/relu_s1/Relu_output_0 0=16 1=3 2=2 4=2 5=1 6=4608 9=1
+Concat                   /stage6/Concat_2         2 1 /stage6/rebnconv2d/relu_s1/Relu_output_0 /stage6/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage6/Concat_2_output_0
+Convolution              /stage6/rebnconv1d/conv_s1/Conv 1 1 /stage6/Concat_2_output_0 /stage6/rebnconv1d/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=18432 9=1
+BinaryOp                 /stage6/Add              2 1 /stage6/rebnconv1d/relu_s1/Relu_output_0 /stage6/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage6/Add_output_0
+Split                    splitncnn_35             1 2 /stage6/Add_output_0 /stage6/Add_output_0_splitncnn_0 /stage6/Add_output_0_splitncnn_1
+Interp                   /Resize                  1 1 /stage6/Add_output_0_splitncnn_1 /Resize_output_0 0=2 3=20 4=20
+Concat                   /Concat_1                2 1 /Resize_output_0 /stage5/Add_output_0_splitncnn_0 /Concat_1_output_0
+Convolution              /stage5d/rebnconvin/conv_s1/Conv 1 1 /Concat_1_output_0 /stage5d/rebnconvin/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=73728 9=1
+Split                    splitncnn_36             1 2 /stage5d/rebnconvin/relu_s1/Relu_output_0 /stage5d/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage5d/rebnconvin/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage5d/rebnconv1/conv_s1/Conv 1 1 /stage5d/rebnconvin/relu_s1/Relu_output_0_splitncnn_1 /stage5d/rebnconv1/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=9216 9=1
+Split                    splitncnn_37             1 2 /stage5d/rebnconv1/relu_s1/Relu_output_0 /stage5d/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage5d/rebnconv1/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage5d/rebnconv2/conv_s1/Conv 1 1 /stage5d/rebnconv1/relu_s1/Relu_output_0_splitncnn_1 /stage5d/rebnconv2/relu_s1/Relu_output_0 0=16 1=3 2=2 4=2 5=1 6=2304 9=1
+Split                    splitncnn_38             1 2 /stage5d/rebnconv2/relu_s1/Relu_output_0 /stage5d/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage5d/rebnconv2/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage5d/rebnconv3/conv_s1/Conv 1 1 /stage5d/rebnconv2/relu_s1/Relu_output_0_splitncnn_1 /stage5d/rebnconv3/relu_s1/Relu_output_0 0=16 1=3 2=4 4=4 5=1 6=2304 9=1
+Split                    splitncnn_39             1 2 /stage5d/rebnconv3/relu_s1/Relu_output_0 /stage5d/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage5d/rebnconv3/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage5d/rebnconv4/conv_s1/Conv 1 1 /stage5d/rebnconv3/relu_s1/Relu_output_0_splitncnn_1 /stage5d/rebnconv4/relu_s1/Relu_output_0 0=16 1=3 2=8 4=8 5=1 6=2304 9=1
+Concat                   /stage5d/Concat          2 1 /stage5d/rebnconv4/relu_s1/Relu_output_0 /stage5d/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage5d/Concat_output_0
+Convolution              /stage5d/rebnconv3d/conv_s1/Conv 1 1 /stage5d/Concat_output_0 /stage5d/rebnconv3d/relu_s1/Relu_output_0 0=16 1=3 2=4 4=4 5=1 6=4608 9=1
+Concat                   /stage5d/Concat_1        2 1 /stage5d/rebnconv3d/relu_s1/Relu_output_0 /stage5d/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage5d/Concat_1_output_0
+Convolution              /stage5d/rebnconv2d/conv_s1/Conv 1 1 /stage5d/Concat_1_output_0 /stage5d/rebnconv2d/relu_s1/Relu_output_0 0=16 1=3 2=2 4=2 5=1 6=4608 9=1
+Concat                   /stage5d/Concat_2        2 1 /stage5d/rebnconv2d/relu_s1/Relu_output_0 /stage5d/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage5d/Concat_2_output_0
+Convolution              /stage5d/rebnconv1d/conv_s1/Conv 1 1 /stage5d/Concat_2_output_0 /stage5d/rebnconv1d/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=18432 9=1
+BinaryOp                 /stage5d/Add             2 1 /stage5d/rebnconv1d/relu_s1/Relu_output_0 /stage5d/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage5d/Add_output_0
+Split                    splitncnn_40             1 2 /stage5d/Add_output_0 /stage5d/Add_output_0_splitncnn_0 /stage5d/Add_output_0_splitncnn_1
+Interp                   /Resize_1                1 1 /stage5d/Add_output_0_splitncnn_1 /Resize_1_output_0 0=2 3=40 4=40
+Concat                   /Concat_3                2 1 /Resize_1_output_0 /stage4/Add_output_0_splitncnn_0 /Concat_3_output_0
+Convolution              /stage4d/rebnconvin/conv_s1/Conv 1 1 /Concat_3_output_0 /stage4d/rebnconvin/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=73728 9=1
+Split                    splitncnn_41             1 2 /stage4d/rebnconvin/relu_s1/Relu_output_0 /stage4d/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage4d/rebnconvin/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage4d/rebnconv1/conv_s1/Conv 1 1 /stage4d/rebnconvin/relu_s1/Relu_output_0_splitncnn_1 /stage4d/rebnconv1/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=9216 9=1
+Split                    splitncnn_42             1 2 /stage4d/rebnconv1/relu_s1/Relu_output_0 /stage4d/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage4d/rebnconv1/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage4d/pool1/MaxPool   1 1 /stage4d/rebnconv1/relu_s1/Relu_output_0_splitncnn_1 /stage4d/pool1/MaxPool_output_0 1=2 2=2
+Convolution              /stage4d/rebnconv2/conv_s1/Conv 1 1 /stage4d/pool1/MaxPool_output_0 /stage4d/rebnconv2/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_43             1 2 /stage4d/rebnconv2/relu_s1/Relu_output_0 /stage4d/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage4d/rebnconv2/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage4d/pool2/MaxPool   1 1 /stage4d/rebnconv2/relu_s1/Relu_output_0_splitncnn_1 /stage4d/pool2/MaxPool_output_0 1=2 2=2
+Convolution              /stage4d/rebnconv3/conv_s1/Conv 1 1 /stage4d/pool2/MaxPool_output_0 /stage4d/rebnconv3/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_44             1 2 /stage4d/rebnconv3/relu_s1/Relu_output_0 /stage4d/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage4d/rebnconv3/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage4d/rebnconv4/conv_s1/Conv 1 1 /stage4d/rebnconv3/relu_s1/Relu_output_0_splitncnn_1 /stage4d/rebnconv4/relu_s1/Relu_output_0 0=16 1=3 2=2 4=2 5=1 6=2304 9=1
+Concat                   /stage4d/Concat          2 1 /stage4d/rebnconv4/relu_s1/Relu_output_0 /stage4d/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage4d/Concat_output_0
+Convolution              /stage4d/rebnconv3d/conv_s1/Conv 1 1 /stage4d/Concat_output_0 /stage4d/rebnconv3d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage4d/Resize          1 1 /stage4d/rebnconv3d/relu_s1/Relu_output_0 /stage4d/Resize_output_0 0=2 3=20 4=20
+Concat                   /stage4d/Concat_2        2 1 /stage4d/Resize_output_0 /stage4d/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage4d/Concat_2_output_0
+Convolution              /stage4d/rebnconv2d/conv_s1/Conv 1 1 /stage4d/Concat_2_output_0 /stage4d/rebnconv2d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage4d/Resize_1        1 1 /stage4d/rebnconv2d/relu_s1/Relu_output_0 /stage4d/Resize_1_output_0 0=2 3=40 4=40
+Concat                   /stage4d/Concat_4        2 1 /stage4d/Resize_1_output_0 /stage4d/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage4d/Concat_4_output_0
+Convolution              /stage4d/rebnconv1d/conv_s1/Conv 1 1 /stage4d/Concat_4_output_0 /stage4d/rebnconv1d/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=18432 9=1
+BinaryOp                 /stage4d/Add             2 1 /stage4d/rebnconv1d/relu_s1/Relu_output_0 /stage4d/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage4d/Add_output_0
+Split                    splitncnn_45             1 2 /stage4d/Add_output_0 /stage4d/Add_output_0_splitncnn_0 /stage4d/Add_output_0_splitncnn_1
+Interp                   /Resize_2                1 1 /stage4d/Add_output_0_splitncnn_1 /Resize_2_output_0 0=2 3=80 4=80
+Concat                   /Concat_5                2 1 /Resize_2_output_0 /stage3/Add_output_0_splitncnn_0 /Concat_5_output_0
+Convolution              /stage3d/rebnconvin/conv_s1/Conv 1 1 /Concat_5_output_0 /stage3d/rebnconvin/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=73728 9=1
+Split                    splitncnn_46             1 2 /stage3d/rebnconvin/relu_s1/Relu_output_0 /stage3d/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage3d/rebnconvin/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage3d/rebnconv1/conv_s1/Conv 1 1 /stage3d/rebnconvin/relu_s1/Relu_output_0_splitncnn_1 /stage3d/rebnconv1/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=9216 9=1
+Split                    splitncnn_47             1 2 /stage3d/rebnconv1/relu_s1/Relu_output_0 /stage3d/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage3d/rebnconv1/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage3d/pool1/MaxPool   1 1 /stage3d/rebnconv1/relu_s1/Relu_output_0_splitncnn_1 /stage3d/pool1/MaxPool_output_0 1=2 2=2
+Convolution              /stage3d/rebnconv2/conv_s1/Conv 1 1 /stage3d/pool1/MaxPool_output_0 /stage3d/rebnconv2/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_48             1 2 /stage3d/rebnconv2/relu_s1/Relu_output_0 /stage3d/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage3d/rebnconv2/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage3d/pool2/MaxPool   1 1 /stage3d/rebnconv2/relu_s1/Relu_output_0_splitncnn_1 /stage3d/pool2/MaxPool_output_0 1=2 2=2
+Convolution              /stage3d/rebnconv3/conv_s1/Conv 1 1 /stage3d/pool2/MaxPool_output_0 /stage3d/rebnconv3/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_49             1 2 /stage3d/rebnconv3/relu_s1/Relu_output_0 /stage3d/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage3d/rebnconv3/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage3d/pool3/MaxPool   1 1 /stage3d/rebnconv3/relu_s1/Relu_output_0_splitncnn_1 /stage3d/pool3/MaxPool_output_0 1=2 2=2
+Convolution              /stage3d/rebnconv4/conv_s1/Conv 1 1 /stage3d/pool3/MaxPool_output_0 /stage3d/rebnconv4/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_50             1 2 /stage3d/rebnconv4/relu_s1/Relu_output_0 /stage3d/rebnconv4/relu_s1/Relu_output_0_splitncnn_0 /stage3d/rebnconv4/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage3d/rebnconv5/conv_s1/Conv 1 1 /stage3d/rebnconv4/relu_s1/Relu_output_0_splitncnn_1 /stage3d/rebnconv5/relu_s1/Relu_output_0 0=16 1=3 2=2 4=2 5=1 6=2304 9=1
+Concat                   /stage3d/Concat          2 1 /stage3d/rebnconv5/relu_s1/Relu_output_0 /stage3d/rebnconv4/relu_s1/Relu_output_0_splitncnn_0 /stage3d/Concat_output_0
+Convolution              /stage3d/rebnconv4d/conv_s1/Conv 1 1 /stage3d/Concat_output_0 /stage3d/rebnconv4d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage3d/Resize          1 1 /stage3d/rebnconv4d/relu_s1/Relu_output_0 /stage3d/Resize_output_0 0=2 3=20 4=20
+Concat                   /stage3d/Concat_2        2 1 /stage3d/Resize_output_0 /stage3d/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage3d/Concat_2_output_0
+Convolution              /stage3d/rebnconv3d/conv_s1/Conv 1 1 /stage3d/Concat_2_output_0 /stage3d/rebnconv3d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage3d/Resize_1        1 1 /stage3d/rebnconv3d/relu_s1/Relu_output_0 /stage3d/Resize_1_output_0 0=2 3=40 4=40
+Concat                   /stage3d/Concat_4        2 1 /stage3d/Resize_1_output_0 /stage3d/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage3d/Concat_4_output_0
+Convolution              /stage3d/rebnconv2d/conv_s1/Conv 1 1 /stage3d/Concat_4_output_0 /stage3d/rebnconv2d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage3d/Resize_2        1 1 /stage3d/rebnconv2d/relu_s1/Relu_output_0 /stage3d/Resize_2_output_0 0=2 3=80 4=80
+Concat                   /stage3d/Concat_6        2 1 /stage3d/Resize_2_output_0 /stage3d/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage3d/Concat_6_output_0
+Convolution              /stage3d/rebnconv1d/conv_s1/Conv 1 1 /stage3d/Concat_6_output_0 /stage3d/rebnconv1d/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=18432 9=1
+BinaryOp                 /stage3d/Add             2 1 /stage3d/rebnconv1d/relu_s1/Relu_output_0 /stage3d/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage3d/Add_output_0
+Split                    splitncnn_51             1 2 /stage3d/Add_output_0 /stage3d/Add_output_0_splitncnn_0 /stage3d/Add_output_0_splitncnn_1
+Interp                   /Resize_3                1 1 /stage3d/Add_output_0_splitncnn_1 /Resize_3_output_0 0=2 3=160 4=160
+Concat                   /Concat_7                2 1 /Resize_3_output_0 /stage2/Add_output_0_splitncnn_0 /Concat_7_output_0
+Convolution              /stage2d/rebnconvin/conv_s1/Conv 1 1 /Concat_7_output_0 /stage2d/rebnconvin/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=73728 9=1
+Split                    splitncnn_52             1 2 /stage2d/rebnconvin/relu_s1/Relu_output_0 /stage2d/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage2d/rebnconvin/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage2d/rebnconv1/conv_s1/Conv 1 1 /stage2d/rebnconvin/relu_s1/Relu_output_0_splitncnn_1 /stage2d/rebnconv1/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=9216 9=1
+Split                    splitncnn_53             1 2 /stage2d/rebnconv1/relu_s1/Relu_output_0 /stage2d/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage2d/rebnconv1/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage2d/pool1/MaxPool   1 1 /stage2d/rebnconv1/relu_s1/Relu_output_0_splitncnn_1 /stage2d/pool1/MaxPool_output_0 1=2 2=2
+Convolution              /stage2d/rebnconv2/conv_s1/Conv 1 1 /stage2d/pool1/MaxPool_output_0 /stage2d/rebnconv2/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_54             1 2 /stage2d/rebnconv2/relu_s1/Relu_output_0 /stage2d/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage2d/rebnconv2/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage2d/pool2/MaxPool   1 1 /stage2d/rebnconv2/relu_s1/Relu_output_0_splitncnn_1 /stage2d/pool2/MaxPool_output_0 1=2 2=2
+Convolution              /stage2d/rebnconv3/conv_s1/Conv 1 1 /stage2d/pool2/MaxPool_output_0 /stage2d/rebnconv3/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_55             1 2 /stage2d/rebnconv3/relu_s1/Relu_output_0 /stage2d/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage2d/rebnconv3/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage2d/pool3/MaxPool   1 1 /stage2d/rebnconv3/relu_s1/Relu_output_0_splitncnn_1 /stage2d/pool3/MaxPool_output_0 1=2 2=2
+Convolution              /stage2d/rebnconv4/conv_s1/Conv 1 1 /stage2d/pool3/MaxPool_output_0 /stage2d/rebnconv4/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_56             1 2 /stage2d/rebnconv4/relu_s1/Relu_output_0 /stage2d/rebnconv4/relu_s1/Relu_output_0_splitncnn_0 /stage2d/rebnconv4/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage2d/pool4/MaxPool   1 1 /stage2d/rebnconv4/relu_s1/Relu_output_0_splitncnn_1 /stage2d/pool4/MaxPool_output_0 1=2 2=2
+Convolution              /stage2d/rebnconv5/conv_s1/Conv 1 1 /stage2d/pool4/MaxPool_output_0 /stage2d/rebnconv5/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_57             1 2 /stage2d/rebnconv5/relu_s1/Relu_output_0 /stage2d/rebnconv5/relu_s1/Relu_output_0_splitncnn_0 /stage2d/rebnconv5/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage2d/rebnconv6/conv_s1/Conv 1 1 /stage2d/rebnconv5/relu_s1/Relu_output_0_splitncnn_1 /stage2d/rebnconv6/relu_s1/Relu_output_0 0=16 1=3 2=2 4=2 5=1 6=2304 9=1
+Concat                   /stage2d/Concat          2 1 /stage2d/rebnconv6/relu_s1/Relu_output_0 /stage2d/rebnconv5/relu_s1/Relu_output_0_splitncnn_0 /stage2d/Concat_output_0
+Convolution              /stage2d/rebnconv5d/conv_s1/Conv 1 1 /stage2d/Concat_output_0 /stage2d/rebnconv5d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage2d/Resize          1 1 /stage2d/rebnconv5d/relu_s1/Relu_output_0 /stage2d/Resize_output_0 0=2 3=20 4=20
+Concat                   /stage2d/Concat_2        2 1 /stage2d/Resize_output_0 /stage2d/rebnconv4/relu_s1/Relu_output_0_splitncnn_0 /stage2d/Concat_2_output_0
+Convolution              /stage2d/rebnconv4d/conv_s1/Conv 1 1 /stage2d/Concat_2_output_0 /stage2d/rebnconv4d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage2d/Resize_1        1 1 /stage2d/rebnconv4d/relu_s1/Relu_output_0 /stage2d/Resize_1_output_0 0=2 3=40 4=40
+Concat                   /stage2d/Concat_4        2 1 /stage2d/Resize_1_output_0 /stage2d/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage2d/Concat_4_output_0
+Convolution              /stage2d/rebnconv3d/conv_s1/Conv 1 1 /stage2d/Concat_4_output_0 /stage2d/rebnconv3d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage2d/Resize_2        1 1 /stage2d/rebnconv3d/relu_s1/Relu_output_0 /stage2d/Resize_2_output_0 0=2 3=80 4=80
+Concat                   /stage2d/Concat_6        2 1 /stage2d/Resize_2_output_0 /stage2d/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage2d/Concat_6_output_0
+Convolution              /stage2d/rebnconv2d/conv_s1/Conv 1 1 /stage2d/Concat_6_output_0 /stage2d/rebnconv2d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage2d/Resize_3        1 1 /stage2d/rebnconv2d/relu_s1/Relu_output_0 /stage2d/Resize_3_output_0 0=2 3=160 4=160
+Concat                   /stage2d/Concat_8        2 1 /stage2d/Resize_3_output_0 /stage2d/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage2d/Concat_8_output_0
+Convolution              /stage2d/rebnconv1d/conv_s1/Conv 1 1 /stage2d/Concat_8_output_0 /stage2d/rebnconv1d/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=18432 9=1
+BinaryOp                 /stage2d/Add             2 1 /stage2d/rebnconv1d/relu_s1/Relu_output_0 /stage2d/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage2d/Add_output_0
+Split                    splitncnn_58             1 2 /stage2d/Add_output_0 /stage2d/Add_output_0_splitncnn_0 /stage2d/Add_output_0_splitncnn_1
+Interp                   /Resize_4                1 1 /stage2d/Add_output_0_splitncnn_1 /Resize_4_output_0 0=2 3=320 4=320
+Concat                   /Concat_9                2 1 /Resize_4_output_0 /stage1/Add_output_0_splitncnn_0 /Concat_9_output_0
+Convolution              /stage1d/rebnconvin/conv_s1/Conv 1 1 /Concat_9_output_0 /stage1d/rebnconvin/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=73728 9=1
+Split                    splitncnn_59             1 2 /stage1d/rebnconvin/relu_s1/Relu_output_0 /stage1d/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage1d/rebnconvin/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage1d/rebnconv1/conv_s1/Conv 1 1 /stage1d/rebnconvin/relu_s1/Relu_output_0_splitncnn_1 /stage1d/rebnconv1/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=9216 9=1
+Split                    splitncnn_60             1 2 /stage1d/rebnconv1/relu_s1/Relu_output_0 /stage1d/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage1d/rebnconv1/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage1d/pool1/MaxPool   1 1 /stage1d/rebnconv1/relu_s1/Relu_output_0_splitncnn_1 /stage1d/pool1/MaxPool_output_0 1=2 2=2
+Convolution              /stage1d/rebnconv2/conv_s1/Conv 1 1 /stage1d/pool1/MaxPool_output_0 /stage1d/rebnconv2/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_61             1 2 /stage1d/rebnconv2/relu_s1/Relu_output_0 /stage1d/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage1d/rebnconv2/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage1d/pool2/MaxPool   1 1 /stage1d/rebnconv2/relu_s1/Relu_output_0_splitncnn_1 /stage1d/pool2/MaxPool_output_0 1=2 2=2
+Convolution              /stage1d/rebnconv3/conv_s1/Conv 1 1 /stage1d/pool2/MaxPool_output_0 /stage1d/rebnconv3/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_62             1 2 /stage1d/rebnconv3/relu_s1/Relu_output_0 /stage1d/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage1d/rebnconv3/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage1d/pool3/MaxPool   1 1 /stage1d/rebnconv3/relu_s1/Relu_output_0_splitncnn_1 /stage1d/pool3/MaxPool_output_0 1=2 2=2
+Convolution              /stage1d/rebnconv4/conv_s1/Conv 1 1 /stage1d/pool3/MaxPool_output_0 /stage1d/rebnconv4/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_63             1 2 /stage1d/rebnconv4/relu_s1/Relu_output_0 /stage1d/rebnconv4/relu_s1/Relu_output_0_splitncnn_0 /stage1d/rebnconv4/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage1d/pool4/MaxPool   1 1 /stage1d/rebnconv4/relu_s1/Relu_output_0_splitncnn_1 /stage1d/pool4/MaxPool_output_0 1=2 2=2
+Convolution              /stage1d/rebnconv5/conv_s1/Conv 1 1 /stage1d/pool4/MaxPool_output_0 /stage1d/rebnconv5/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_64             1 2 /stage1d/rebnconv5/relu_s1/Relu_output_0 /stage1d/rebnconv5/relu_s1/Relu_output_0_splitncnn_0 /stage1d/rebnconv5/relu_s1/Relu_output_0_splitncnn_1
+Pooling                  /stage1d/pool5/MaxPool   1 1 /stage1d/rebnconv5/relu_s1/Relu_output_0_splitncnn_1 /stage1d/pool5/MaxPool_output_0 1=2 2=2
+Convolution              /stage1d/rebnconv6/conv_s1/Conv 1 1 /stage1d/pool5/MaxPool_output_0 /stage1d/rebnconv6/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=2304 9=1
+Split                    splitncnn_65             1 2 /stage1d/rebnconv6/relu_s1/Relu_output_0 /stage1d/rebnconv6/relu_s1/Relu_output_0_splitncnn_0 /stage1d/rebnconv6/relu_s1/Relu_output_0_splitncnn_1
+Convolution              /stage1d/rebnconv7/conv_s1/Conv 1 1 /stage1d/rebnconv6/relu_s1/Relu_output_0_splitncnn_1 /stage1d/rebnconv7/relu_s1/Relu_output_0 0=16 1=3 2=2 4=2 5=1 6=2304 9=1
+Concat                   /stage1d/Concat          2 1 /stage1d/rebnconv7/relu_s1/Relu_output_0 /stage1d/rebnconv6/relu_s1/Relu_output_0_splitncnn_0 /stage1d/Concat_output_0
+Convolution              /stage1d/rebnconv6d/conv_s1/Conv 1 1 /stage1d/Concat_output_0 /stage1d/rebnconv6d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage1d/Resize          1 1 /stage1d/rebnconv6d/relu_s1/Relu_output_0 /stage1d/Resize_output_0 0=2 3=20 4=20
+Concat                   /stage1d/Concat_2        2 1 /stage1d/Resize_output_0 /stage1d/rebnconv5/relu_s1/Relu_output_0_splitncnn_0 /stage1d/Concat_2_output_0
+Convolution              /stage1d/rebnconv5d/conv_s1/Conv 1 1 /stage1d/Concat_2_output_0 /stage1d/rebnconv5d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage1d/Resize_1        1 1 /stage1d/rebnconv5d/relu_s1/Relu_output_0 /stage1d/Resize_1_output_0 0=2 3=40 4=40
+Concat                   /stage1d/Concat_4        2 1 /stage1d/Resize_1_output_0 /stage1d/rebnconv4/relu_s1/Relu_output_0_splitncnn_0 /stage1d/Concat_4_output_0
+Convolution              /stage1d/rebnconv4d/conv_s1/Conv 1 1 /stage1d/Concat_4_output_0 /stage1d/rebnconv4d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage1d/Resize_2        1 1 /stage1d/rebnconv4d/relu_s1/Relu_output_0 /stage1d/Resize_2_output_0 0=2 3=80 4=80
+Concat                   /stage1d/Concat_6        2 1 /stage1d/Resize_2_output_0 /stage1d/rebnconv3/relu_s1/Relu_output_0_splitncnn_0 /stage1d/Concat_6_output_0
+Convolution              /stage1d/rebnconv3d/conv_s1/Conv 1 1 /stage1d/Concat_6_output_0 /stage1d/rebnconv3d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage1d/Resize_3        1 1 /stage1d/rebnconv3d/relu_s1/Relu_output_0 /stage1d/Resize_3_output_0 0=2 3=160 4=160
+Concat                   /stage1d/Concat_8        2 1 /stage1d/Resize_3_output_0 /stage1d/rebnconv2/relu_s1/Relu_output_0_splitncnn_0 /stage1d/Concat_8_output_0
+Convolution              /stage1d/rebnconv2d/conv_s1/Conv 1 1 /stage1d/Concat_8_output_0 /stage1d/rebnconv2d/relu_s1/Relu_output_0 0=16 1=3 4=1 5=1 6=4608 9=1
+Interp                   /stage1d/Resize_4        1 1 /stage1d/rebnconv2d/relu_s1/Relu_output_0 /stage1d/Resize_4_output_0 0=2 3=320 4=320
+Concat                   /stage1d/Concat_10       2 1 /stage1d/Resize_4_output_0 /stage1d/rebnconv1/relu_s1/Relu_output_0_splitncnn_0 /stage1d/Concat_10_output_0
+Convolution              /stage1d/rebnconv1d/conv_s1/Conv 1 1 /stage1d/Concat_10_output_0 /stage1d/rebnconv1d/relu_s1/Relu_output_0 0=64 1=3 4=1 5=1 6=18432 9=1
+BinaryOp                 /stage1d/Add             2 1 /stage1d/rebnconv1d/relu_s1/Relu_output_0 /stage1d/rebnconvin/relu_s1/Relu_output_0_splitncnn_0 /stage1d/Add_output_0
+Convolution              /side1/Conv              1 1 /stage1d/Add_output_0 /side1/Conv_output_0 0=1 1=3 4=1 5=1 6=576
+Convolution              /side2/Conv              1 1 /stage2d/Add_output_0_splitncnn_0 /side2/Conv_output_0 0=1 1=3 4=1 5=1 6=576
+Interp                   /Resize_5                1 1 /side2/Conv_output_0 /Resize_5_output_0 0=2 3=320 4=320
+Convolution              /side3/Conv              1 1 /stage3d/Add_output_0_splitncnn_0 /side3/Conv_output_0 0=1 1=3 4=1 5=1 6=576
+Interp                   /Resize_6                1 1 /side3/Conv_output_0 /Resize_6_output_0 0=2 3=320 4=320
+Convolution              /side4/Conv              1 1 /stage4d/Add_output_0_splitncnn_0 /side4/Conv_output_0 0=1 1=3 4=1 5=1 6=576
+Interp                   /Resize_7                1 1 /side4/Conv_output_0 /Resize_7_output_0 0=2 3=320 4=320
+Convolution              /side5/Conv              1 1 /stage5d/Add_output_0_splitncnn_0 /side5/Conv_output_0 0=1 1=3 4=1 5=1 6=576
+Interp                   /Resize_8                1 1 /side5/Conv_output_0 /Resize_8_output_0 0=2 3=320 4=320
+Convolution              /side6/Conv              1 1 /stage6/Add_output_0_splitncnn_0 /side6/Conv_output_0 0=1 1=3 4=1 5=1 6=576
+Interp                   /Resize_9                1 1 /side6/Conv_output_0 /Resize_9_output_0 0=2 3=320 4=320
+Concat                   /Concat_15               6 1 /side1/Conv_output_0 /Resize_5_output_0 /Resize_6_output_0 /Resize_7_output_0 /Resize_8_output_0 /Resize_9_output_0 /Concat_15_output_0
+Convolution              /outconv/Conv            1 1 /Concat_15_output_0 output0 0=1 1=1 5=1 6=6 9=4

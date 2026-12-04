@@ -4,8 +4,8 @@ import android.content.res.AssetManager;
 import android.graphics.Bitmap;
 
 public class DetectNcnn {
-    public native boolean GanInit(AssetManager mgr, int id);
-    public native boolean U2netInit(AssetManager mgr, int id);
+    public native boolean GanInit(AssetManager mgr, int id, String binPath);
+    public native boolean U2netInit(AssetManager mgr, int id, String binPath);
 
     public native boolean GanInfer(Bitmap bitmap, Bitmap bitmap1);
 

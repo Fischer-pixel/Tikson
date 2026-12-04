@@ -1,20 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 自定义 BottomNavigationView 样式 -->
-    <style name="CustomBottomNavStyle" parent="Widget.MaterialComponents.BottomNavigationView">
-        <!-- 设置背景色 -->
-        <item name="android:background">@color/bottom_nav_background</item>
-
-        <!-- 设置选中项的颜色 -->
-        <item name="itemIconTint">@color/bottom_nav_item_icon</item>
-        <item name="itemTextColor">@color/bottom_nav_item_text</item>
-
-        <!-- 设置选中项的高亮色 -->
-<!--        <item name="itemActiveIndicatorStyle">@style/BottomNavActiveIndicator</item>-->
+    <!-- 主操作按钮：紫粉渐变，高度 52dp，满足 44dp 触控下限 -->
+    <style name="Tikson.PrimaryButton" parent="Widget.Material3.Button">
+        <item name="android:layout_height">52dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="backgroundTint">@null</item>
+        <item name="android:background">@drawable/bg_primary_button</item>
+        <item name="iconTint">@color/white</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">8dp</item>
+        <item name="android:stateListAnimator">@null</item>
     </style>
 
-    <!-- 选中项的颜色（例如，蓝色） -->
-    <color name="bottom_nav_item_icon">#2196F3</color>
-    <color name="bottom_nav_item_text">#2196F3</color>
-    <color name="bottom_nav_background">#ffffff</color>
+    <!-- 次级操作：深色描边按钮 -->
+    <style name="Tikson.TonalButton" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">44dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="backgroundTint">@color/surface_high</item>
+        <item name="iconTint">@color/text_primary</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+
+    <!-- 顶栏图标按钮：48dp 触控区 -->
+    <style name="Tikson.IconButton" parent="Widget.Material3.Button.IconButton">
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="iconTint">@color/icon_button_tint</item>
+        <item name="iconSize">24dp</item>
+    </style>
+
+    <style name="Tikson.Segment" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">44dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/segment_text</item>
+        <item name="backgroundTint">@color/segment_bg</item>
+        <item name="strokeColor">@color/outline</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+
+    <style name="Tikson.PanelTitle" parent="android:Widget.TextView">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="Tikson.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/surface</item>
+        <item name="itemIconTint">@color/nav_item_tint</item>
+        <item name="itemTextColor">@color/nav_item_tint</item>
+        <item name="itemActiveIndicatorStyle">@style/Tikson.BottomNav.Indicator</item>
+        <item name="labelVisibilityMode">labeled</item>
+    </style>
+
+    <style name="Tikson.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">#337C3AED</item>
+    </style>
 </resources>

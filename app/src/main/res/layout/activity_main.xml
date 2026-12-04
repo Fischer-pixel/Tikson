@@ -1,138 +1,261 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/container"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
     android:layout_width="match_parent"
-    android:orientation="vertical"
-    android:gravity="center|top"
-    android:layout_height="match_parent">
-<!--    android:paddingTop="?attr/actionBarSize">-->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:orientation="horizontal"
-        android:layout_marginLeft="10dp"
-        android:layout_marginRight="10dp"
-        android:layout_marginTop="30dp"
-        android:layout_marginBottom="10dp"
-        android:gravity="center">
-        <Button
-            android:id="@+id/btn_open_gallery"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginRight="10dp"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:textColor="#000000"
-
-            android:background="@drawable/btn_selector"
-            android:drawableStart="@drawable/gallery"
-            android:paddingLeft="0dp"
-            android:text="打开相册"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-        <Button
-            android:id="@+id/btn_save"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginEnd="10dp"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:textColor="#000000"
-            android:background="@drawable/btn_selector"
-            android:text="保存图片"
-            android:drawableStart="@drawable/save"
-            android:paddingLeft="3dp"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:tooltipText="保存处理完成的图片"/>
-
-        <Button
-            android:id="@+id/btn_undo"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:textColor="#000000"
-            android:background="@drawable/btn_selector"
-            android:text="撤回操作"
-            android:drawableStart="@drawable/undo"
-            android:paddingLeft="2dp"
-            android:drawablePadding="0dp"
-            android:gravity="center"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:tooltipText="撤回上一次涂抹操作"/>
-    </LinearLayout>
+    android:layout_height="match_parent"
+    android:background="@color/bg">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:orientation="horizontal"
-        android:layout_marginLeft="20dp"
-        android:layout_marginRight="20dp"
-        android:layout_marginBottom="10dp"
-        android:gravity="center">
-        <TextView
-            android:layout_width="0dp"
-            android:text="画笔大小"
-            android:gravity="center"
-            android:textStyle="bold"
-            android:textSize="15sp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            />
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <SeekBar
-            android:tooltipText="滑动改变画笔粗细"
-            android:id="@+id/seekBar"
-            android:max="50"
-            android:progress="10"
-            android:progressDrawable="@drawable/bg_seek_bar"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="4" />
+        <!-- 顶栏：左侧换图与当前步骤，右侧历史与导出 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="12dp">
 
+            <Button
+                android:id="@+id/btn_open"
+                style="@style/Tikson.IconButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/action_open"
+                app:icon="@drawable/ic_photo" />
+
+            <TextView
+                android:id="@+id/title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/app_name"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btn_undo"
+                style="@style/Tikson.IconButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/action_undo"
+                android:enabled="false"
+                app:icon="@drawable/ic_undo" />
+
+            <Button
+                android:id="@+id/btn_redo"
+                style="@style/Tikson.IconButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/action_redo"
+                android:enabled="false"
+                app:icon="@drawable/ic_redo" />
+
+            <Button
+                android:id="@+id/btn_share"
+                style="@style/Tikson.IconButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/action_share"
+                android:enabled="false"
+                app:icon="@drawable/ic_share" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_save"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:enabled="false"
+                android:minWidth="0dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="16dp"
+                android:text="@string/action_save"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                app:backgroundTint="@color/primary"
+                app:cornerRadius="20dp"
+                app:icon="@drawable/ic_save"
+                app:iconPadding="4dp"
+                app:iconSize="18dp"
+                app:iconTint="@color/white" />
+        </LinearLayout>
+
+        <!-- 画布 -->
+        <FrameLayout
+            android:id="@+id/canvas_area"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="12dp"
+            android:layout_weight="1">
+
+            <com.example.nvbar.editor.TouchGateFrameLayout
+                android:id="@+id/doodle_container"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <ImageView
+                android:id="@+id/compare_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/bg"
+                android:contentDescription="@string/action_compare"
+                android:scaleType="fitCenter"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/compare_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_chip_dark"
+                android:paddingStart="14dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="6dp"
+                android:text="原图"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:visibility="gone"
+                tools:ignore="HardcodedText" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_compare"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_gravity="bottom|end"
+                android:layout_margin="12dp"
+                android:text="@string/action_compare"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:visibility="gone"
+                app:backgroundTint="#CC22222B"
+                app:icon="@drawable/ic_compare"
+                app:iconSize="18dp"
+                app:iconTint="@color/text_primary" />
+
+            <!-- 空状态：首次打开时引导用户选图 -->
+            <LinearLayout
+                android:id="@+id/empty_state"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingStart="32dp"
+                android:paddingEnd="32dp">
+
+                <ImageView
+                    android:layout_width="88dp"
+                    android:layout_height="88dp"
+                    android:background="@drawable/bg_chip_dark"
+                    android:contentDescription="@null"
+                    android:padding="24dp"
+                    android:src="@drawable/ic_photo"
+                    app:tint="@color/primary_light" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/empty_title"
+                    android:textColor="@color/text_primary"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:lineSpacingMultiplier="1.3"
+                    android:text="@string/empty_subtitle"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/btn_empty_pick"
+                    style="@style/Tikson.PrimaryButton"
+                    android:layout_width="220dp"
+                    android:layout_marginTop="28dp"
+                    android:text="@string/empty_cta"
+                    app:icon="@drawable/ic_photo" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- 工具面板 -->
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/nav_host_fragment_activity_main"
+            android:name="androidx.navigation.fragment.NavHostFragment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_panel"
+            app:defaultNavHost="true"
+            app:navGraph="@navigation/mobile_navigation" />
+
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/nav_view"
+            style="@style/Tikson.BottomNav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:menu="@menu/bottom_nav_menu" />
     </LinearLayout>
 
+    <!-- 处理中遮罩：阻止重复点击，并告知当前进度 -->
     <FrameLayout
-        android:id="@+id/doodle_container"
-        android:layout_width="wrap_content"
-        android:layout_height="0dp"
-        android:layout_weight="1"/>
-
-    <View
-        android:background="#696969"
+        android:id="@+id/busy_overlay"
         android:layout_width="match_parent"
-        android:layout_height="5dp"/>
+        android:layout_height="match_parent"
+        android:background="@color/scrim"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
 
-    <fragment
-        android:id="@+id/nav_host_fragment_activity_main"
-        android:name="androidx.navigation.fragment.NavHostFragment"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:defaultNavHost="true"
-        app:navGraph="@navigation/mobile_navigation" />
+        <LinearLayout
+            android:layout_width="260dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_chip_dark"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="24dp">
 
-    <ImageView
-        android:id="@+id/img"
-        android:layout_width="match_parent"
-        android:layout_weight="1"
-        android:layout_height="0dp"/>
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/busy_spinner"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:indeterminate="true"
+                app:indicatorColor="@color/primary_light"
+                app:trackColor="@color/outline" />
 
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/nav_view"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="0dp"
-        android:layout_marginEnd="0dp"
-        android:layout_gravity="center|bottom"
-        android:background="?android:attr/windowBackground"
-        app:menu="@menu/bottom_nav_menu"
-        app:itemIconTint="@drawable/nav_item_icon_tint"
-        app:itemTextColor="@drawable/nav_item_icon_tint"
-        app:itemRippleColor="@android:color/transparent"
-        style="@style/CustomBottomNavStyle"/>
+            <TextView
+                android:id="@+id/busy_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp" />
 
-
-
-</LinearLayout>
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/busy_progress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                app:indicatorColor="@color/primary_light"
+                app:trackColor="@color/outline"
+                app:trackCornerRadius="4dp" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

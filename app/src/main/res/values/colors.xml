@@ -1,10 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
+    <!-- 深色编辑器：照片是主角，界面只做衬托 -->
+    <color name="bg">#FF0E0E12</color>
+    <color name="surface">#FF17171D</color>
+    <color name="surface_high">#FF22222B</color>
+    <color name="outline">#FF2E2E38</color>
+    <color name="text_primary">#FFF4F4F5</color>
+    <color name="text_secondary">#FFA1A1AA</color>
+    <color name="text_disabled">#FF5B5B66</color>
+
+    <!-- 强调色：深紫用于填充（白字对比度 5.7:1），浅紫用于深色背景上的图标与文字 -->
+    <color name="primary">#FF7C3AED</color>
+    <color name="primary_light">#FFA78BFA</color>
+    <color name="accent">#FFDB2777</color>
+    <color name="brush">#99A78BFA</color>
+    <color name="scrim">#B30E0E12</color>
+    <color name="error">#FFF87171</color>
+
+    <color name="checker_light">#FF3A3A44</color>
+    <color name="checker_dark">#FF2A2A32</color>
+
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 </resources>

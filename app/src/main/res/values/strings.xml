@@ -1,6 +1,77 @@
 <resources>
     <string name="app_name">Tikson</string>
-    <string name="title_home">Lama</string>
-    <string name="title_dashboard">Rembg</string>
-    <string name="title_notifications">SuperResolution</string>
+
+    <string name="tab_erase">消除</string>
+    <string name="tab_cutout">抠图</string>
+    <string name="tab_enhance">变清晰</string>
+
+    <string name="action_open">换图</string>
+    <string name="action_undo">撤销</string>
+    <string name="action_redo">重做</string>
+    <string name="action_share">分享</string>
+    <string name="action_save">保存</string>
+    <string name="action_compare">按住对比</string>
+
+    <string name="empty_title">选一张照片，开始创作</string>
+    <string name="empty_subtitle">消除路人杂物、一键抠图、模糊照片变清晰\n全部在手机本地完成，照片不会上传</string>
+    <string name="empty_cta">从相册选择</string>
+
+    <string name="erase_hint">用画笔涂抹想要去掉的物体，涂得比物体稍大一些效果更好</string>
+    <string name="erase_brush">画笔</string>
+    <string name="erase_undo_stroke">撤销笔画</string>
+    <string name="erase_clear">清空</string>
+    <string name="erase_run">一键消除</string>
+    <string name="erase_need_stroke">请先在照片上涂抹要消除的区域</string>
+
+    <string name="cutout_quality">识别精度</string>
+    <string name="cutout_fine">精细</string>
+    <string name="cutout_fast">快速</string>
+    <string name="cutout_background">背景</string>
+    <string name="cutout_bg_transparent">透明</string>
+    <string name="cutout_bg_white">白色</string>
+    <string name="cutout_bg_black">黑色</string>
+    <string name="cutout_run">一键抠图</string>
+
+    <string name="enhance_style">画面类型</string>
+    <string name="enhance_general">通用</string>
+    <string name="enhance_detail">细节优先</string>
+    <string name="enhance_anime">动漫插画</string>
+    <string name="enhance_run">变清晰 4 倍</string>
+    <string name="enhance_size">%1$d×%2$d → %3$d×%4$d</string>
+    <string name="enhance_downscaled">图片较大，会先缩小到长边 %1$d 像素再放大</string>
+
+    <string name="need_image">请先选择一张照片</string>
+
+    <string name="model_lama">消除模型</string>
+    <string name="model_u2net">抠图模型（精细）</string>
+    <string name="model_u2netp">抠图模型（快速）</string>
+    <string name="model_sr_general">高清模型（通用）</string>
+    <string name="model_sr_x4">高清模型（细节优先）</string>
+    <string name="model_sr_anime">高清模型（动漫插画）</string>
+    <string name="download_title">下载模型</string>
+    <string name="download_message">%1$s 还没有下载。\n\n模型只需下载一次，之后可离线使用；照片处理全程在手机本地完成，不会上传。\n\n建议在 Wi-Fi 环境下下载。</string>
+    <string name="download_confirm">下载并使用</string>
+
+    <string name="saved_to_album">已保存到相册 Pictures/Tikson</string>
+    <string name="save_failed">保存失败：%1$s</string>
+    <string name="open_failed">打开图片失败：%1$s</string>
+    <string name="task_failed">处理失败：%1$s</string>
+    <string name="share_title">分享到</string>
+    <string name="storage_denied">需要存储权限才能保存到相册</string>
+
+    <string name="discard_title">放弃当前编辑？</string>
+    <string name="discard_message">修改还没有保存，离开后将无法找回。</string>
+    <string name="discard_save">先保存</string>
+    <string name="discard_confirm">放弃</string>
+    <string name="cancel">取消</string>
+
+    <string name="onboard_skip">跳过</string>
+    <string name="onboard_next">下一步</string>
+    <string name="onboard_start">开始使用</string>
+    <string name="onboard_erase_title">涂一涂，杂物不见了</string>
+    <string name="onboard_erase_desc">路人、电线、水印……涂抹后一键消除，自然补全背景</string>
+    <string name="onboard_cutout_title">一键抠出主体</string>
+    <string name="onboard_cutout_desc">自动识别人物和物体，边缘柔和，可换透明、白色或黑色背景</string>
+    <string name="onboard_enhance_title">模糊照片变高清</string>
+    <string name="onboard_enhance_desc">放大 4 倍并补回细节，老照片、截图都能重获清晰</string>
 </resources>
