@@ -1,15 +1,25 @@
 *.iml
 .gradle
 /local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+/.idea/
 .DS_Store
 /build
 /captures
 .externalNativeBuild
 .cxx
 local.properties
+
+# 构建产物
+/app/release/
+
+# 模型权重发布在 GitHub Release，不入库
+/_model_weights/
+
+# 改版前的源码备份与移除的旧 UI
+/_backup_before_redesign_src.zip
+/_removed_legacy_ui/
+
+# 第三方预编译 SDK，按 README 自行下载解压
+/app/src/main/cpp/ncnn-*/
+/app/src/main/cpp/opencv-mobile-*/
+/app/src/main/cpp/.idea/
